@@ -68,11 +68,15 @@
 
       <t-empty wx:else icon="image" description="还没有作品，去创建你的第一幅 AI 画吧" />
 
-      <view style="height: 120rpx;"></view>
-      <t-button theme="default" variant="outline" block bindtap="onLogout" custom-style="margin: 20rpx 0;">
+      <view style="height: 160rpx;"></view>
+    </scroll-view>
+
+    <!-- 固定在底部的退出登录按钮，始终可见 -->
+    <view class="logout-bar">
+      <t-button theme="default" variant="outline" block bindtap="onLogout">
         退出登录
       </t-button>
-    </scroll-view>
+    </view>
   </block>
 
 </view>

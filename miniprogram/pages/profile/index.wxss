@@ -4,9 +4,20 @@
   background-color: #F3F3F3;
 }
 .scroll-area {
-  height: 100vh;
+  height: calc(100vh - 120rpx);
   box-sizing: border-box;
   padding: 20rpx 20rpx 0;
+}
+
+/* 固定底部退出登录条（抬高避开 tabbar） */
+.logout-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 120rpx;
+  padding: 20rpx 32rpx;
+  background-color: #F3F3F3;
+  z-index: 50;
 }
 
 /* 未登录 */

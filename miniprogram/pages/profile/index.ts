@@ -45,6 +45,8 @@ Page({
   onLogin() {
     if (this.data.logging) return
     this.setData({ logging: true })
+    // 重新登录，清掉"已退出"标记
+    wx.removeStorageSync('loggedOut')
 
     // 1. 拿头像昵称（用 chooseAvatar + nickname 输入，兼容新版基础库）
     // 先静默调用云函数换 openId，再让用户填头像昵称
@@ -149,9 +151,29 @@ Page({
   },
 
   onLogout() {
-    wx.removeStorageSync('logged')
-    wx.removeStorageSync('userInfo')
-    this.setData({ logged: false })
+    wx.showModal({
+      title: '退出登录',
+      content: '确定要退出当前账号吗？退出后可重新登录。',
+      confirmText: '退出',
+      confirmColor: '#0052D9',
+      success: (res) => {
+        if (!res.confirm) return
+        // 清掉本地登录信息
+        wx.removeStorageSync('logged')
+        wx.removeStorageSync('userInfo')
+        wx.removeStorageSync('openid')
+        // 标记"已主动退出"，阻止 app 启动时的静默自动登录
+        wx.setStorageSync('loggedOut', true)
+        // 清掉全局登录态
+        const app = getApp<IAppOption>()
+        app.globalData.openid = ''
+        this.setData({
+          logged: false,
+          userInfo: { avatarUrl: '', nickName: '微信用户', wxId: '' },
+        })
+        wx.showToast({ title: '已退出登录', icon: 'none' })
+      },
+    })
   },
 
   refreshWorks() {

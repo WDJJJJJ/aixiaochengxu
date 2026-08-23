@@ -25,6 +25,11 @@ App<IAppOption>({
   },
 
   silentLogin() {
+    // 如果用户已主动退出，不再静默自动登录
+    if (wx.getStorageSync('loggedOut')) {
+      console.log('用户已退出登录，跳过静默登录')
+      return
+    }
     wx.cloud.callFunction({
       name: 'login',
       data: {},
@@ -32,12 +37,15 @@ App<IAppOption>({
         const result = res.result || {}
         if (result.code === 'OK' && result.openid) {
           this.globalData.openid = result.openid
-          console.log('云开发登录成功:', result.openid)
-          // 把用户信息缓存到本地，方便页面读取
+          console.log('云开发换取 openId 成功:', result.openid)
+          // 仅缓存 openId，供业务使用
           wx.setStorageSync('openid', result.openid)
-          if (result.user) {
+          // 注意：不在这里自动设 logged=true。
+          // logged 只由用户主动点"微信一键登录"按钮后设置，
+          // 这样退出登录后重启不会自动回到已登录态。
+          // 如果云端已有用户资料，预存一份 userInfo 备用（但仍未登录）
+          if (result.user && result.user.nickName !== '微信用户') {
             wx.setStorageSync('userInfo', result.user)
-            wx.setStorageSync('logged', true)
           }
         } else {
           console.warn('云开发登录未成功:', result)
