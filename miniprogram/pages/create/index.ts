@@ -60,19 +60,41 @@ Page({
   },
 
   onGenerate() {
+    if (this.data.generating) return
     if (!this.data.prompt.trim()) {
       wx.showToast({ title: '请先填写提示词', icon: 'none' });
       return;
     }
     this.setData({ generating: true, resultImage: '' });
-    // 模拟 AI 生成（真实项目调用后端文生图接口）
-    const seed = 'ai-' + this.data.prompt.length + Date.now() % 1000;
-    setTimeout(() => {
-      this.setData({
-        generating: false,
-        resultImage: `https://picsum.photos/seed/${seed}/600/750`,
-      });
-    }, 2500);
+
+    wx.cloud.callFunction({
+      name: 'api',
+      data: {
+        action: 'generateImage',
+        prompt: this.data.prompt,
+        negWords: this.data.negWords,
+      },
+      success: (res: any) => {
+        const r = res.result || {};
+        if (r.code === 'OK' && (r.imageUrl || r.b64)) {
+          // 优先用 url；如果是 base64 则拼成 data URI
+          const img = r.imageUrl ? r.imageUrl : ('data:image/png;base64,' + r.b64);
+          this.setData({ generating: false, resultImage: img });
+        } else {
+          this.setData({ generating: false });
+          wx.showModal({
+            title: '生成失败',
+            content: r.message || '请稍后重试',
+            showCancel: false,
+          });
+        }
+      },
+      fail: (err) => {
+        console.error('生成图片失败', err);
+        this.setData({ generating: false });
+        wx.showToast({ title: '网络错误，生成失败', icon: 'none' });
+      },
+    });
   },
 
   onPublish() {
