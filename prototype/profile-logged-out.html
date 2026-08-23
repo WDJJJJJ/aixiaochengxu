@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>我的（未登录） · AI 画廊</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: {
+        tdbrand: '#0052D9', tdbrand8: '#003CAB', tdbrand1: '#F2F3FF',
+        tdpage: '#F3F3F3', tdtext: 'rgba(0,0,0,0.9)', tdtext2: 'rgba(0,0,0,0.6)',
+        tdtext3: 'rgba(0,0,0,0.4)', tdborder: '#E7E7E7',
+      },
+      fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','"PingFang SC"','"Helvetica Neue"','Arial','sans-serif'] },
+    }},
+  };
+</script>
+<style>
+  body { background:#F3F3F3; }
+  .scroll-area { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .scroll-area::-webkit-scrollbar { display:none; }
+</style>
+</head>
+<body class="font-sans text-tdtext flex flex-col" style="height:100vh;">
+
+<div class="h-11"></div>
+
+<!-- 未登录插画区 -->
+<div class="flex-1 flex flex-col items-center justify-center px-8 -mt-8">
+  <!-- 占位头像 -->
+  <div class="w-24 h-24 rounded-full bg-white flex items-center justify-center mb-5" style="box-shadow:0 1px 10px rgba(0,0,0,0.05),0 4px 5px rgba(0,0,0,0.08);">
+    <span class="material-icons text-tdtext3 text-[44px]">person</span>
+  </div>
+  <h2 class="text-[17px] font-semibold mb-2">登录后查看你的画廊</h2>
+  <p class="text-[13px] text-tdtext2 text-center leading-relaxed">用微信一键登录，即可创建并发布<br/>你的 AI 画作，还能看到你所有的作品</p>
+
+  <!-- 微信一键登录 -->
+  <button class="mt-7 w-full max-w-[260px] h-12 rounded-full bg-[#07C160] text-white text-[15px] font-medium inline-flex items-center justify-center gap-1.5 active:bg-[#06ad56]">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M8.7 3C4.9 3 1.8 5.5 1.8 8.6c0 1.8 1 3.4 2.7 4.5l-.5 1.7 2-1c.6.1 1.2.2 1.8.2h.5a4.8 4.8 0 0 1-.2-1.4c0-3 2.9-5.3 6.5-5.3h.6C13.9 4.8 11.6 3 8.7 3zm-2.5 4.2a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm5 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/><path d="M22.2 13.4c0-2.5-2.5-4.6-5.6-4.6s-5.6 2.1-5.6 4.6 2.5 4.6 5.6 4.6c.6 0 1.3-.1 1.9-.3l1.6.8-.4-1.3c1.5-.9 2.5-2.3 2.5-3.8zm-7.4-.8a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4zm3.6 0a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4z"/></svg>
+    微信一键登录
+  </button>
+  <p class="text-[11px] text-tdtext3 mt-3">登录即代表同意《用户协议》与《隐私政策》</p>
+</div>
+
+<!-- 简介：登录后可做的事 -->
+<div class="px-6 pb-6 grid grid-cols-3 gap-2 text-center">
+  <div class="bg-white rounded-xl py-3">
+    <span class="material-icons text-tdbrand text-[22px]">auto_awesome</span>
+    <p class="text-[11px] text-tdtext2 mt-1">AI 创作</p>
+  </div>
+  <div class="bg-white rounded-xl py-3">
+    <span class="material-icons text-tdbrand text-[22px]">collections</span>
+    <p class="text-[11px] text-tdtext2 mt-1">个人画廊</p>
+  </div>
+  <div class="bg-white rounded-xl py-3">
+    <span class="material-icons text-tdbrand text-[22px]">favorite</span>
+    <p class="text-[11px] text-tdtext2 mt-1">作品获赞</p>
+  </div>
+</div>
+
+<!-- 底部 TabBar -->
+<nav class="bg-white border-t border-tdborder flex h-14 z-30">
+  <a class="flex-1 flex flex-col items-center justify-center gap-0.5">
+    <span class="material-icons text-tdtext3 text-[22px]">home</span>
+    <span class="text-[10px] text-tdtext2">首页</span>
+  </a>
+  <a class="flex-1 flex flex-col items-center justify-center gap-0.5">
+    <span class="material-icons text-tdbrand text-[22px]">person</span>
+    <span class="text-[10px] text-tdbrand">我的</span>
+  </a>
+</nav>
+
+</body>
+</html>

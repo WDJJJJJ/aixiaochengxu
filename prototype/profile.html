@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>我的 · AI 画廊</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: {
+        tdbrand: '#0052D9', tdbrand8: '#003CAB', tdbrand1: '#F2F3FF',
+        tdpage: '#F3F3F3', tdtext: 'rgba(0,0,0,0.9)', tdtext2: 'rgba(0,0,0,0.6)',
+        tdtext3: 'rgba(0,0,0,0.4)', tdborder: '#E7E7E7',
+      },
+      fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','"PingFang SC"','"Helvetica Neue"','Arial','sans-serif'] },
+    }},
+  };
+</script>
+<style>
+  body { background:#F3F3F3; }
+  .scroll-area { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .scroll-area::-webkit-scrollbar { display:none; }
+  .card-shadow { box-shadow: 0 1px 10px rgba(0,0,0,0.05), 0 4px 5px rgba(0,0,0,0.08), 0 2px 4px -1px rgba(0,0,0,0.12); }
+  .masonry { column-count: 2; column-gap: 10px; }
+  .masonry > div { break-inside: avoid; margin-bottom: 10px; }
+</style>
+</head>
+<body class="font-sans text-tdtext">
+
+<!-- 顶部用户信息卡（白底延伸到状态栏区域感） -->
+<header class="bg-white">
+  <div class="h-11"></div>
+  <div class="flex items-center gap-3 px-4 pb-4">
+    <img src="https://picsum.photos/seed/me-avatar/120/120" class="w-16 h-16 rounded-full bg-tdpage" alt="" />
+    <div class="flex-1 min-w-0">
+      <p class="text-[18px] font-semibold truncate">Jiepei</p>
+      <p class="text-[12px] text-tdtext2 mt-0.5">微信号: jiepei_wx</p>
+    </div>
+    <button class="material-icons text-tdtext2 text-[20px]">settings</button>
+  </div>
+
+  <!-- 数据条 -->
+  <div class="flex items-center justify-around px-4 pb-4 text-center">
+    <div>
+      <p class="text-[18px] font-semibold">24</p>
+      <p class="text-[11px] text-tdtext2 mt-0.5">作品</p>
+    </div>
+    <div class="w-px h-7 bg-tdborder"></div>
+    <div>
+      <p class="text-[18px] font-semibold">1.2k</p>
+      <p class="text-[11px] text-tdtext2 mt-0.5">获赞</p>
+    </div>
+    <div class="w-px h-7 bg-tdborder"></div>
+    <div>
+      <p class="text-[18px] font-semibold">88</p>
+      <p class="text-[11px] text-tdtext2 mt-0.5">关注</p>
+    </div>
+  </div>
+</header>
+
+<!-- 个人画廊 -->
+<section class="mt-2">
+  <div class="flex items-center justify-between px-4 py-3">
+    <h2 class="text-[15px] font-semibold">个人画廊</h2>
+    <span class="text-[12px] text-tdtext2 flex items-center">网格 <span class="material-icons text-[16px] ml-0.5">grid_view</span></span>
+  </div>
+
+  <div class="scroll-area masonry px-2.5 pb-24" style="max-height:none;">
+    <div class="bg-white rounded-xl overflow-hidden card-shadow">
+      <img src="https://picsum.photos/seed/me1/400/500" class="w-full block" alt="" />
+      <div class="p-2.5">
+        <p class="text-[13px] leading-snug line-clamp-2">赛博朋克城市夜景，霓虹雨后倒影</p>
+        <div class="flex items-center gap-1 mt-1.5 text-[11px] text-tdtext2">
+          <span class="material-icons text-tdbrand text-[13px]">favorite</span> 12 · 2天前
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-xl overflow-hidden card-shadow">
+      <img src="https://picsum.photos/seed/me2/400/440" class="w-full block" alt="" />
+      <div class="p-2.5">
+        <p class="text-[13px] leading-snug line-clamp-2">水墨山水，留白意境</p>
+        <div class="flex items-center gap-1 mt-1.5 text-[11px] text-tdtext2">
+          <span class="material-icons text-tdtext3 text-[13px]">favorite_border</span> 5 · 5天前
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-xl overflow-hidden card-shadow">
+      <img src="https://picsum.photos/seed/me3/400/560" class="w-full block" alt="" />
+      <div class="p-2.5">
+        <p class="text-[13px] leading-snug line-clamp-2">森林精灵，奇幻插画</p>
+        <div class="flex items-center gap-1 mt-1.5 text-[11px] text-tdtext2">
+          <span class="material-icons text-tdtext3 text-[13px]">favorite_border</span> 8 · 1周前
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-xl overflow-hidden card-shadow">
+      <img src="https://picsum.photos/seed/me4/400/420" class="w-full block" alt="" />
+      <div class="p-2.5">
+        <p class="text-[13px] leading-snug line-clamp-2">咖啡杯特写，写实</p>
+        <div class="flex items-center gap-1 mt-1.5 text-[11px] text-tdtext2">
+          <span class="material-icons text-tdtext3 text-[13px]">favorite_border</span> 3 · 2周前
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 底部 TabBar -->
+<nav class="fixed bottom-0 inset-x-0 bg-white border-t border-tdborder flex h-14 z-30">
+  <a class="flex-1 flex flex-col items-center justify-center gap-0.5">
+    <span class="material-icons text-tdtext3 text-[22px]">home</span>
+    <span class="text-[10px] text-tdtext2">首页</span>
+  </a>
+  <a class="flex-1 flex flex-col items-center justify-center gap-0.5">
+    <span class="material-icons text-tdbrand text-[22px]">person</span>
+    <span class="text-[10px] text-tdbrand">我的</span>
+  </a>
+</nav>
+
+</body>
+</html>

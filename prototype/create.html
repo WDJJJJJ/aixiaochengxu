@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>创建图片 · AI 画廊</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: {
+        tdbrand: '#0052D9', tdbrand8: '#003CAB', tdbrand1: '#F2F3FF',
+        tdpage: '#F3F3F3', tdtext: 'rgba(0,0,0,0.9)', tdtext2: 'rgba(0,0,0,0.6)',
+        tdtext3: 'rgba(0,0,0,0.4)', tdborder: '#E7E7E7',
+      },
+      fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','"PingFang SC"','"Helvetica Neue"','Arial','sans-serif'] },
+    }},
+  };
+</script>
+<style>
+  body { background:#F3F3F3; }
+  .scroll-area { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .scroll-area::-webkit-scrollbar { display:none; }
+  .card-shadow { box-shadow: 0 1px 10px rgba(0,0,0,0.05), 0 4px 5px rgba(0,0,0,0.08), 0 2px 4px -1px rgba(0,0,0,0.12); }
+  .tag-chip { transition: all .15s; }
+  .tag-chip.active { background:#0052D9; color:#fff; border-color:#0052D9; }
+</style>
+</head>
+<body class="font-sans text-tdtext">
+
+<!-- 导航栏 -->
+<header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-tdborder">
+  <div class="flex items-center justify-between h-12 px-3">
+    <button class="w-9 h-9 flex items-center justify-center">
+      <span class="material-icons text-tdtext2 text-[22px]">arrow_back</span>
+    </button>
+    <h1 class="text-[16px] font-semibold">创建图片</h1>
+    <button class="w-9 h-9 flex items-center justify-center text-tdbrand">
+      <span class="material-icons text-[20px]">lightbulb</span>
+    </button>
+  </div>
+</header>
+
+<main class="scroll-area px-4 py-4 pb-28 space-y-4" style="height:calc(100vh - 48px); overflow-y:auto;">
+
+  <!-- 提示词输入 -->
+  <section class="bg-white rounded-2xl p-3.5 card-shadow">
+    <div class="flex items-center justify-between mb-2">
+      <label class="text-[14px] font-medium">描述你想要的画面</label>
+      <span class="text-[11px] text-tdtext3">42/200</span>
+    </div>
+    <textarea rows="3" class="w-full text-[14px] leading-relaxed resize-none outline-none placeholder:text-tdtext3"
+      placeholder="试试描述：主角 + 在哪里 + 做什么 + 像什么风格？">一只橘猫坐在窗台上晒太阳，电影感暖色调写实风格</textarea>
+  </section>
+
+  <!-- 常用词按钮 -->
+  <section>
+    <p class="text-[13px] text-tdtext2 mb-2 px-1">常用风格词（点击添加）</p>
+    <div class="flex flex-wrap gap-2">
+      <span class="tag-chip active text-[12px] px-3 py-1 rounded-full border border-tdborder bg-white">写实</span>
+      <span class="tag-chip text-[12px] px-3 py-1 rounded-full border border-tdborder bg-white">动漫</span>
+      <span class="tag-chip text-[12px] px-3 py-1 rounded-full border border-tdborder bg-white">电影感</span>
+      <span class="tag-chip text-[12px] px-3 py-1 rounded-full border border-tdborder bg-white text-tdtext2">梦幻</span>
+      <span class="tag-chip text-[12px] px-3 py-1 rounded-full border border-tdborder bg-white text-tdtext2">水彩</span>
+      <span class="tag-chip text-[12px] px-3 py-1 rounded-full border border-tdborder bg-white text-tdtext2">赛博朋克</span>
+    </div>
+  </section>
+
+  <!-- 不想要 输入（可选） -->
+  <section class="bg-white rounded-2xl p-3.5 card-shadow">
+    <label class="text-[13px] font-medium flex items-center gap-1">
+      不想要的元素
+      <span class="text-[11px] text-tdtext3 font-normal">（可选）</span>
+    </label>
+    <div class="flex flex-wrap gap-1.5 mt-2 items-center">
+      <span class="text-[12px] px-2.5 py-1 rounded bg-tdpage text-tdtext2 inline-flex items-center gap-1">不要文字 <span class="material-icons text-[13px]">close</span></span>
+      <span class="text-[12px] px-2.5 py-1 rounded bg-tdpage text-tdtext2 inline-flex items-center gap-1">不要模糊 <span class="material-icons text-[13px]">close</span></span>
+      <input class="text-[12px] px-2.5 py-1 rounded border border-dashed border-tdborder bg-transparent w-24 outline-none placeholder:text-tdtext3" placeholder="+ 添加" />
+    </div>
+  </section>
+
+  <!-- 生成结果区 -->
+  <section>
+    <div class="flex items-center justify-between mb-2 px-1">
+      <p class="text-[13px] text-tdtext2">生成结果</p>
+      <span class="text-[11px] text-tdsuccess inline-flex items-center gap-0.5"><span class="material-icons text-[13px]">check_circle</span> 已生成</span>
+    </div>
+    <div class="relative bg-white rounded-2xl overflow-hidden card-shadow">
+      <img src="https://picsum.photos/seed/ai-created/600/750" class="w-full block" alt="" />
+      <!-- 重新生成浮层按钮 -->
+      <button class="absolute bottom-3 right-3 bg-black/55 backdrop-blur text-white text-[12px] px-3 py-1.5 rounded-full inline-flex items-center gap-1">
+        <span class="material-icons text-[14px]">refresh</span> 重新生成
+      </button>
+    </div>
+    <p class="text-[12px] text-tdtext2 mt-2 px-1 line-clamp-2">提示词：一只橘猫坐在窗台上晒太阳，电影感暖色调写实风格</p>
+  </section>
+
+</main>
+
+<!-- 底部操作：生成 / 发布 -->
+<footer class="fixed bottom-0 inset-x-0 bg-white border-t border-tdborder px-4 py-3 flex items-center gap-3 z-30">
+  <button class="flex-1 h-11 rounded-full border-2 border-tdbrand text-tdbrand text-[15px] font-medium">
+    重新生成
+  </button>
+  <button class="flex-1 h-11 rounded-full bg-tdbrand text-white text-[15px] font-medium active:bg-tdbrand8">
+    发布
+  </button>
+</footer>
+
+<!-- 发布成功 toast 提示示意（静态展示） -->
+<div class="fixed top-16 left-1/2 -translate-x-1/2 bg-black/75 text-white text-[13px] px-4 py-2 rounded-lg z-40 inline-flex items-center gap-1.5">
+  <span class="material-icons text-[16px] text-green-400">check_circle</span>
+  发布成功，已返回首页
+</div>
+
+</body>
+</html>

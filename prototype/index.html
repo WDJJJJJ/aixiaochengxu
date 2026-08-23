@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 画廊 · 原型预览</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+<style>
+  :root { --tdbrand:#0052D9; --tdpage:#F3F3F3; --tdtext:rgba(0,0,0,0.9); --tdtext2:rgba(0,0,0,0.6); --tdborder:#E7E7E7; }
+  body { background:#EDEEF0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif; }
+  /* iPhone 15 Pro 逻辑尺寸 393×852，含灵动岛与圆角手机外框 */
+  .phone {
+    width: 393px;
+    height: 852px;
+    border-radius: 55px;
+    background: #1a1a1a;
+    padding: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25), 0 6px 16px rgba(0,0,0,0.18), inset 0 0 2px #444;
+    position: relative;
+  }
+  .screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 44px;
+    overflow: hidden;
+    background: var(--tdpage);
+    position: relative;
+  }
+  .screen iframe { width:100%; height:100%; border:0; display:block; }
+  /* 灵动岛 */
+  .island {
+    position:absolute; top:11px; left:50%; transform:translateX(-50%);
+    width:122px; height:35px; background:#000; border-radius:20px; z-index:50;
+  }
+  /* 屏内滚动条隐藏（iframe 内各页已处理，此处兜底） */
+  .iframe-wrap ::-webkit-scrollbar { display:none; }
+  .frame-label { letter-spacing:.02em; }
+</style>
+</head>
+<body class="text-[#181818]">
+
+<!-- 顶部说明栏 -->
+<header class="px-8 py-8 max-w-[1400px] mx-auto">
+  <div class="flex items-center gap-3">
+    <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:var(--tdbrand);">
+      <span class="material-icons text-white">palette</span>
+    </div>
+    <div>
+      <h1 class="text-2xl font-bold">AI 画廊 小程序原型</h1>
+      <p class="text-sm text-gray-500 mt-0.5">TDesign 风格 · iPhone 15 Pro 规格 · 平铺预览所有页面</p>
+    </div>
+  </div>
+  <div class="flex flex-wrap gap-2 mt-5 text-[12px] text-gray-500">
+    <span class="px-2.5 py-1 rounded-full bg-white border border-gray-200">HTML + Tailwind CSS</span>
+    <span class="px-2.5 py-1 rounded-full bg-white border border-gray-200">TDesign 色板 #0052D9</span>
+    <span class="px-2.5 py-1 rounded-full bg-white border border-gray-200">393 × 852 @ 圆角</span>
+    <span class="px-2.5 py-1 rounded-full bg-white border border-gray-200">iframe 嵌入 · 无跳转</span>
+  </div>
+</header>
+
+<!-- 手机平铺区 -->
+<main class="px-8 pb-16 max-w-[1400px] mx-auto">
+  <div class="flex flex-wrap gap-x-10 gap-y-12 justify-center">
+
+    <!-- 首页 -->
+    <figure class="flex flex-col items-center">
+      <div class="phone iframe-wrap">
+        <div class="island"></div>
+        <div class="screen"><iframe src="home.html" title="首页"></iframe></div>
+      </div>
+      <figcaption class="frame-label mt-4 text-center">
+        <span class="inline-flex items-center gap-1.5 text-[15px] font-semibold"><span class="w-2 h-2 rounded-full" style="background:var(--tdbrand)"></span>首页 home.html</span>
+        <p class="text-[12px] text-gray-500 mt-1 max-w-[300px]">瀑布流信息流 · 悬浮「+」入口 · 滚动加载更多</p>
+      </figcaption>
+    </figure>
+
+    <!-- 创建图片 -->
+    <figure class="flex flex-col items-center">
+      <div class="phone iframe-wrap">
+        <div class="island"></div>
+        <div class="screen"><iframe src="create.html" title="创建图片"></iframe></div>
+      </div>
+      <figcaption class="frame-label mt-4 text-center">
+        <span class="inline-flex items-center gap-1.5 text-[15px] font-semibold"><span class="w-2 h-2 rounded-full" style="background:var(--tdbrand)"></span>创建图片 create.html</span>
+        <p class="text-[12px] text-gray-500 mt-1 max-w-[300px]">提示词输入 · 风格词 · 反向词 · 生成与发布</p>
+      </figcaption>
+    </figure>
+
+    <!-- 我的（已登录） -->
+    <figure class="flex flex-col items-center">
+      <div class="phone iframe-wrap">
+        <div class="island"></div>
+        <div class="screen"><iframe src="profile.html" title="我的-已登录"></iframe></div>
+      </div>
+      <figcaption class="frame-label mt-4 text-center">
+        <span class="inline-flex items-center gap-1.5 text-[15px] font-semibold"><span class="w-2 h-2 rounded-full" style="background:var(--tdbrand)"></span>我的 · 已登录 profile.html</span>
+        <p class="text-[12px] text-gray-500 mt-1 max-w-[300px]">微信头像昵称 · 个人画廊 · 作品数据</p>
+      </figcaption>
+    </figure>
+
+    <!-- 我的（未登录） -->
+    <figure class="flex flex-col items-center">
+      <div class="phone iframe-wrap">
+        <div class="island"></div>
+        <div class="screen"><iframe src="profile-logged-out.html" title="我的-未登录"></iframe></div>
+      </div>
+      <figcaption class="frame-label mt-4 text-center">
+        <span class="inline-flex items-center gap-1.5 text-[15px] font-semibold"><span class="w-2 h-2 rounded-full" style="background:var(--tdbrand)"></span>我的 · 未登录 profile-logged-out.html</span>
+        <p class="text-[12px] text-gray-500 mt-1 max-w-[300px]">微信一键登录引导 · 登录后能力说明</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</main>
+
+<footer class="text-center text-[12px] text-gray-400 pb-10">
+  原型仅作界面演示 · 点击右上「+」进入创建页 · 数据为示意
+</footer>
+
+</body>
+</html>
