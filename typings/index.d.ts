@@ -3,6 +3,7 @@
 interface IAppOption {
   globalData: {
     userInfo?: WechatMiniprogram.UserInfo,
+    openid: string,
     justPublished?: {
       image: string,
       prompt: string,
@@ -11,4 +12,5 @@ interface IAppOption {
     } | null,
   }
   userInfoReadyCallback?: WechatMiniprogram.GetUserInfoSuccessCallback,
+  silentLogin?: () => void,
 }

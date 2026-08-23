@@ -9,7 +9,7 @@
       </view>
       <text class="guest-title">登录后查看你的画廊</text>
       <text class="guest-desc">用微信一键登录，即可创建并发布你的 AI 画作</text>
-      <t-button theme="primary" size="large" block bindtap="onLogin" custom-style="background-color:#07C160;border-color:#07C160;margin-top:48rpx;">
+      <t-button theme="primary" size="large" block bindtap="onLogin" loading="{{logging}}" custom-style="background-color:#07C160;border-color:#07C160;margin-top:48rpx;">
         微信一键登录
       </t-button>
       <text class="agree">登录即代表同意《用户协议》与《隐私政策》</text>
