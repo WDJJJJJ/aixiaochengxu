@@ -1,0 +1,155 @@
+/* pages/profile/index.wxss */
+.page {
+  min-height: 100vh;
+  background-color: #F3F3F3;
+}
+.scroll-area {
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 20rpx 20rpx 0;
+}
+
+/* 未登录 */
+.guest {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 64rpx;
+  box-sizing: border-box;
+}
+.guest-avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.08);
+}
+.guest-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+.guest-desc {
+  font-size: 26rpx;
+  color: rgba(0,0,0,0.6);
+  text-align: center;
+  line-height: 1.6;
+}
+.agree {
+  font-size: 22rpx;
+  color: rgba(0,0,0,0.4);
+  margin-top: 24rpx;
+}
+
+/* 已登录 */
+.user-card {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 32rpx 28rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 20rpx rgba(0,0,0,0.05);
+}
+.user-avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background-color: #F3F3F3;
+}
+.user-meta {
+  flex: 1;
+  margin-left: 24rpx;
+  overflow: hidden;
+}
+.user-name {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+.user-wx {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(0,0,0,0.6);
+  margin-top: 8rpx;
+}
+
+.stat-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 28rpx 0;
+  margin-top: 20rpx;
+}
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stat-num {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+.stat-label {
+  font-size: 22rpx;
+  color: rgba(0,0,0,0.6);
+  margin-top: 6rpx;
+}
+.stat-divider {
+  width: 1rpx;
+  height: 50rpx;
+  background-color: #E7E7E7;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 8rpx 16rpx;
+}
+.section-title text {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+/* 画廊瀑布流 */
+.masonry {
+  column-count: 2;
+  column-gap: 16rpx;
+}
+.item {
+  break-inside: avoid;
+  margin-bottom: 16rpx;
+  overflow: hidden;
+}
+.cover {
+  width: 100%;
+  display: block;
+}
+.card-body {
+  padding: 14rpx 18rpx 18rpx;
+}
+.desc {
+  font-size: 24rpx;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-foot {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+}
+.meta {
+  font-size: 20rpx;
+  color: rgba(0,0,0,0.6);
+  margin-left: 6rpx;
+}

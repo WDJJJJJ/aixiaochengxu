@@ -1,0 +1,96 @@
+<!-- pages/create/index.wxml -->
+<view class="page">
+
+  <!-- 提示词输入 -->
+  <view class="card">
+    <view class="card-head">
+      <text class="card-label">描述你想要的画面</text>
+      <text class="count">{{prompt.length}}/200</text>
+    </view>
+    <t-textarea
+      value="{{prompt}}"
+      placeholder="试试描述：主角 + 在哪里 + 做什么 + 像什么风格？"
+      maxlength="200"
+      indicator="{{false}}"
+      bind:change="onPromptChange"
+      autosize="{{ {minHeight: 120, maxHeight: 240} }}"
+    />
+  </view>
+
+  <!-- 常用风格词 -->
+  <view class="card">
+    <text class="card-label">常用风格词（点击添加）</text>
+    <view class="tags">
+      <view
+        wx:for="{{styleTags}}"
+        wx:key="name"
+        class="tag {{item.active ? 'tag-active' : ''}}"
+        bindtap="onToggleTag"
+        data-name="{{item.name}}"
+      >{{item.name}}</view>
+    </view>
+  </view>
+
+  <!-- 反向词（不想要） -->
+  <view class="card">
+    <view class="card-head">
+      <text class="card-label">不想要的元素</text>
+      <text class="count optional">（可选）</text>
+    </view>
+    <view class="neg-tags">
+      <view wx:for="{{negWords}}" wx:key="*this" class="neg-tag">
+        不要{{item}}
+        <t-icon name="close" size="28rpx" color="rgba(0,0,0,0.6)" custom-style="margin-left:4rpx;" bindtap="onRemoveNeg" data-word="{{item}}" />
+      </view>
+      <input
+        class="neg-input"
+        placeholder="+ 添加"
+        value="{{negInput}}"
+        bindinput="onNegInput"
+        bindconfirm="onAddNeg"
+        confirm-type="done"
+      />
+    </view>
+  </view>
+
+  <!-- 生成结果 -->
+  <view class="result-card card" wx:if="{{resultImage}}">
+    <view class="result-head">
+      <text class="card-label">生成结果</text>
+      <view class="result-status" wx:if="{{!generating}}">
+        <t-icon name="check-circle" size="32rpx" color="#2BA471" />
+        <text class="ok-text">已生成</text>
+      </view>
+    </view>
+    <view class="result-image-wrap">
+      <image src="{{resultImage}}" mode="widthFix" class="result-image" show-menu-by-longpress="{{true}}" />
+      <view class="regen" catchtap="onGenerate">
+        <t-icon name="refresh" size="28rpx" color="#ffffff" />
+        <text class="regen-text">重新生成</text>
+      </view>
+    </view>
+    <text class="result-prompt">提示词：{{prompt}}</text>
+  </view>
+
+  <!-- 生成中占位 -->
+  <view class="card" wx:elif="{{generating}}">
+    <view class="generating">
+      <t-loading theme="circular" size="64rpx" />
+      <text class="gen-text">AI 正在创作中…</text>
+      <text class="gen-sub">预计需要 5-10 秒</text>
+    </view>
+  </view>
+
+  <view style="height: 180rpx;"></view>
+
+  <!-- 底部操作 -->
+  <view class="footer">
+    <t-button theme="default" variant="outline" block bindtap="onGenerate" disabled="{{promptEmpty}}" custom-style="margin-right:20rpx;">
+      {{resultImage ? '重新生成' : '生成图片'}}
+    </t-button>
+    <t-button theme="primary" block bindtap="onPublish" disabled="{{!resultImage || publishing}}" loading="{{publishing}}">
+      发布
+    </t-button>
+  </view>
+
+</view>

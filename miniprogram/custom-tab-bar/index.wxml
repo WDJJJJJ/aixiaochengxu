@@ -1,0 +1,15 @@
+<!-- custom-tab-bar/index.wxml -->
+<t-tab-bar value="{{active}}" bindchange="onChange" split="{{true}}">
+  <t-tab-bar-item value="home">
+    <view slot="icon">
+      <t-icon name="home" size="48rpx" />
+    </view>
+    首页
+  </t-tab-bar-item>
+  <t-tab-bar-item value="profile">
+    <view slot="icon">
+      <t-icon name="user" size="48rpx" />
+    </view>
+    我的
+  </t-tab-bar-item>
+</t-tab-bar>

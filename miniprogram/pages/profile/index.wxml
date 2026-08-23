@@ -1,0 +1,78 @@
+<!-- pages/profile/index.wxml -->
+<view class="page">
+
+  <!-- 未登录 -->
+  <block wx:if="{{!logged}}">
+    <view class="guest">
+      <view class="guest-avatar">
+        <t-icon name="user" size="96rpx" color="rgba(0,0,0,0.3)" />
+      </view>
+      <text class="guest-title">登录后查看你的画廊</text>
+      <text class="guest-desc">用微信一键登录，即可创建并发布你的 AI 画作</text>
+      <t-button theme="primary" size="large" block bindtap="onLogin" custom-style="background-color:#07C160;border-color:#07C160;margin-top:48rpx;">
+        微信一键登录
+      </t-button>
+      <text class="agree">登录即代表同意《用户协议》与《隐私政策》</text>
+    </view>
+  </block>
+
+  <!-- 已登录 -->
+  <block wx:else>
+    <scroll-view scroll-y class="scroll-area">
+      <!-- 用户信息卡 -->
+      <view class="user-card">
+        <image src="{{userInfo.avatarUrl}}" class="user-avatar" mode="aspectFill" />
+        <view class="user-meta">
+          <text class="user-name">{{userInfo.nickName}}</text>
+          <text class="user-wx">微信号: {{userInfo.wxId || '已登录'}}</text>
+        </view>
+        <t-icon name="setting" size="44rpx" color="rgba(0,0,0,0.6)" />
+      </view>
+
+      <!-- 数据条 -->
+      <view class="stat-bar td-card">
+        <view class="stat">
+          <text class="stat-num">{{works.length}}</text>
+          <text class="stat-label">作品</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat">
+          <text class="stat-num">{{totalLikes}}</text>
+          <text class="stat-label">获赞</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat">
+          <text class="stat-num">{{following}}</text>
+          <text class="stat-label">关注</text>
+        </view>
+      </view>
+
+      <!-- 个人画廊 -->
+      <view class="section-title">
+        <text>个人画廊</text>
+        <t-icon name="grid" size="40rpx" color="rgba(0,0,0,0.4)" />
+      </view>
+
+      <view wx:if="{{works.length}}" class="masonry">
+        <view wx:for="{{works}}" wx:key="id" class="item td-card" bindtap="onTapWork" data-id="{{item.id}}">
+          <image src="{{item.image}}" mode="widthFix" class="cover" lazy-load="{{true}}" />
+          <view class="card-body">
+            <text class="desc">{{item.prompt}}</text>
+            <view class="card-foot">
+              <t-icon name="heart" size="28rpx" color="{{item.liked ? '#0052D9' : 'rgba(0,0,0,0.4)'}}" />
+              <text class="meta">{{item.likes}} · {{item.time}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <t-empty wx:else icon="image" description="还没有作品，去创建你的第一幅 AI 画吧" />
+
+      <view style="height: 120rpx;"></view>
+      <t-button theme="default" variant="outline" block bindtap="onLogout" custom-style="margin: 20rpx 0;">
+        退出登录
+      </t-button>
+    </scroll-view>
+  </block>
+
+</view>

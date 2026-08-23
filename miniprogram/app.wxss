@@ -1,10 +1,22 @@
 /**app.wxss**/
-.container {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 200rpx 0;
-  box-sizing: border-box;
-} 
+page {
+  background-color: #F3F3F3;
+  color: rgba(0, 0, 0, 0.9);
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-size: 28rpx;
+}
+
+/* TDesign 主题色变量（对齐 _light.wxss） */
+.td-brand { color: #0052D9; }
+.td-bg-brand { background-color: #0052D9; }
+.td-text-2 { color: rgba(0, 0, 0, 0.6); }
+.td-text-3 { color: rgba(0, 0, 0, 0.4); }
+.td-page { background-color: #F3F3F3; }
+.td-card { background-color: #ffffff; border-radius: 16rpx; box-shadow: 0 2rpx 20rpx rgba(0,0,0,0.05), 0 8rpx 10rpx rgba(0,0,0,0.08); }
+
+/* 通用滚动区隐藏滚动条 */
+.scroll-area { height: 100%; -webkit-overflow-scrolling: touch; }
+
+/* 瀑布流两列 */
+.masonry { column-count: 2; column-gap: 16rpx; }
+.masonry .item { break-inside: avoid; margin-bottom: 16rpx; }
